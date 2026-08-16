@@ -1,0 +1,36 @@
+/* ============================================================
+   THEME TOGGLE — Comic / Neobrutalist
+   ============================================================ */
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    background: var(--color-bg-secondary);
+    border: var(--border-width) solid var(--color-comic-border);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast) ease;
+    overflow: hidden;
+    margin-left: 0.5rem;
+}
+
+.toggle:hover {
+    background: var(--color-bg-secondary);
+    color: var(--color-comic-yellow);
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-md);
+}
+
+.toggle:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+}
+
+/* Light Mode specific styles override */
+[data-theme='light'] .toggle {
+    border-color: var(--color-comic-border);
+}

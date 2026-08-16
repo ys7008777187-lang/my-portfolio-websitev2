@@ -1,0 +1,99 @@
+/* ============================================================
+   LOGO — Comic / Neobrutalist
+   ============================================================ */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--color-text-primary);
+    user-select: none;
+    transition: transform var(--transition-fast) ease;
+}
+
+.logo:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* YS Monogram Square */
+.symbolContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-comic-yellow);
+    border: var(--border-width) solid var(--color-comic-border);
+    border-radius: 0;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast) ease;
+}
+
+.logo:hover .symbolContainer {
+    box-shadow: var(--shadow-md);
+    transform: rotate(-3deg);
+}
+
+.logoMonogram {
+    font-family: var(--font-bangers, cursive);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--color-comic-border);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+    transform: skewX(-4deg);
+    line-height: 1;
+}
+
+/* Name Text */
+.textContainer {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    gap: 1px;
+}
+
+.firstName {
+    font-family: var(--font-inter, sans-serif);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-primary);
+    -webkit-text-fill-color: unset;
+}
+
+.lastName {
+    font-family: var(--font-inter, sans-serif);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    opacity: 0.65;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.logo:hover .firstName {
+    color: var(--color-comic-yellow);
+}
+
+.logo:hover .lastName {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .lastName {
+        display: none;
+    }
+
+    .symbolContainer {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .logoMonogram {
+        font-size: 1.1rem;
+    }
+
+    .firstName {
+        font-size: 1rem;
+    }
+}

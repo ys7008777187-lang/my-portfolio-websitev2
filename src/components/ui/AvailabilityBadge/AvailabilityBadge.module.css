@@ -1,0 +1,90 @@
+/* ============================================================
+   AVAILABILITY BADGE — Comic / Neobrutalist
+   ============================================================ */
+.badge {
+    position: fixed;
+    bottom: 100px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background: var(--color-bg-secondary);
+    border: 2px solid var(--color-comic-border);
+    border-radius: 0;
+    box-shadow: var(--shadow-sm);
+    transform: skewX(-4deg);
+    z-index: 99;
+    animation: slideIn 0.5s ease forwards;
+    font-family: var(--font-comic-neue, cursive);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px) skewX(-4deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) skewX(-4deg);
+    }
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.badge.available .dot {
+    background: var(--color-comic-green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.badge.unavailable .dot {
+    background: var(--color-comic-red);
+}
+
+.text {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    transform: skewX(4deg);
+    letter-spacing: 0.02em;
+}
+
+.badge.available .text {
+    color: var(--color-comic-green);
+}
+
+.badge.unavailable .text {
+    color: var(--color-comic-red);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+}
+
+@media (max-width: 768px) {
+    .badge {
+        bottom: 90px;
+        left: 16px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .text {
+        font-size: 0.75rem;
+    }
+}
